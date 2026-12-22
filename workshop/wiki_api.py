@@ -121,6 +121,7 @@ def get_article(title: str, contact_email: str | None = None) -> Optional[dict]:
         "action": "parse", "format": "json",
         "page": normalize_title(title),
         "prop": "text|displaytitle|links",
+        "redirects": True,  # "USA" loads "United States"
         "disableeditsection": True,
         "disabletoc": True,
         "mobileformat": False,
@@ -155,6 +156,15 @@ def get_article_links(title: str, contact_email: str | None = None) -> list[str]
     if not article:
         return []
     return article["links"]
+
+
+def resolve_title(title: str, contact_email: str | None = None) -> Optional[str]:
+    """The article's real title after redirects, or None if it doesn't exist."""
+    params = {"action": "query", "format": "json", "titles": normalize_title(title), "redirects": True}
+    r = requests.get(API_URL, params=params, headers=_build_headers(contact_email), timeout=TIMEOUT)
+    r.raise_for_status()
+    page = next(iter(r.json()["query"]["pages"].values()))
+    return None if "missing" in page or "invalid" in page else page["title"]
 
 
 def article_exists(title: str, contact_email: str | None = None) -> bool:

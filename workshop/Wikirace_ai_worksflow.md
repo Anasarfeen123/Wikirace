@@ -1588,7 +1588,7 @@ path_history[-4:]              # History window
 
 | Resource | URL | Drop when |
 |----------|-----|-----------|
-| Live Game | https://wikirace-web.vercel.app | Pre-show (Slide 1) + End |
+| Live Game | https://anasarfeen123.github.io/Wikirace | Pre-show (Slide 1) + End |
 | Wiki Race (alternative) | https://wiki.halilb.dev/ | Pre-show |
 
 ## Learning Resources
@@ -1626,7 +1626,7 @@ path_history[-4:]              # History window
 **Status:** Beautiful but a dead end.
 **Fix:** Add small text in the lower third:
 ```
-🎮 Play:  wikirace-web.vercel.app
+🎮 Play:  anasarfeen123.github.io/Wikirace
 🔧 Code:  github.com/[your-repo]
 📚 Learn: aiwiki.ai/wiki/embeddings
 ```

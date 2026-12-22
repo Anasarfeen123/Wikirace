@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval' blob:; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' https://*.wikimedia.org https://wikimedia.org https://en.wikipedia.org; connect-src 'self' https://en.wikipedia.org https://cdn.jsdelivr.net https://huggingface.co https://*.huggingface.co https://*.hf.co; base-uri 'none'; form-action 'none'">
+<title>Wikirace</title>
+<meta name="description" content="Get from one Wikipedia article to another by clicking links. Race a friend, the clock or a bot.">
+<meta name="theme-color" content="#2347c5">
+<meta property="og:title" content="Wikirace">
+<meta property="og:description" content="Get from one Wikipedia article to another by clicking links.">
+<meta property="og:image" content="https://anasarfeen123.github.io/Wikirace/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/libertinus-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="lobby" class="blue">
+  <form id="setup" autocomplete="off">
+    <h1><span class="name">Wikirace</span></h1>
+    <div class="sentence">
+      <label for="from">Get from</label>
+      <input id="from" class="link" list="from-list" maxlength="120" required spellcheck="false">
+      <label for="to">to</label>
+      <input id="to" class="link" list="to-list" maxlength="120" required spellcheck="false">
+      <p>by clicking links.</p>
+    </div>
+    <datalist id="from-list"></datalist><datalist id="to-list"></datalist>
+    <p id="kind"></p>
+    <p id="problem" role="alert"></p>
+    <div class="actions">
+      <button class="go" id="start">Start race</button>
+      <button type="button" class="plain" id="shuffle">Different articles</button>
+      <button type="button" class="plain" id="today" hidden>Today's race</button>
+    </div>
+    <label class="check"><input type="checkbox" id="bot"> <span>Race against the bot <small>Downloads a 23 MB language model the first time, which runs on your device.</small></span></label>
+  </form>
+  <section id="past" hidden><h2>Your races</h2><ul id="past-list"></ul></section>
+  <footer>Articles from <a href="https://en.wikipedia.org">Wikipedia</a>. Not affiliated with Wikimedia. <a href="https://github.com/Anasarfeen123/Wikirace">Source code</a></footer>
+</main>
+
+<main id="game" hidden>
+  <header class="blue">
+    <div class="goal"><span>Find</span> <strong id="goal"></strong> <span id="goal-about"></span></div>
+    <div class="count"><span id="clicks"></span><time id="time"></time></div>
+    <div class="tools"><button type="button" id="back">Back</button><button type="button" id="quit">Give up</button></div>
+  </header>
+  <aside>
+    <section><h2>You</h2><ol class="route you" id="route"></ol></section>
+    <section id="bot-side" hidden><h2>Bot</h2><ol class="route bot" id="bot-route"></ol></section>
+    <p id="bot-line" role="status"></p>
+  </aside>
+  <article id="article" tabindex="-1">
+    <h1 id="title"></h1>
+    <p id="trouble" role="alert"></p>
+    <div id="body"></div>
+    <p class="credit" id="credit"></p>
+  </article>
+</main>
+
+<main id="end" class="blue" hidden>
+  <h1 id="verdict" tabindex="-1"></h1>
+  <p id="detail"></p>
+  <div class="actions">
+    <button type="button" class="go" id="share">Share this race</button>
+    <button type="button" class="plain" id="again">Run it again</button>
+    <button type="button" class="plain" id="new">New race</button>
+  </div>
+  <div class="routes">
+    <section><h2 id="you-head">You</h2><ol class="route you" id="end-you"></ol></section>
+    <section id="end-bot-side" hidden><h2 id="bot-head">Bot</h2><ol class="route bot" id="end-bot"></ol>
+      <p class="how">The bot can't read. It scores every link by how close its title is in meaning to the target, from 0 to 1, and takes the best. It marks down words it has just seen and favours words in the target, so the top number doesn't always win.</p></section>
+  </div>
+</main>
+<noscript>Wikirace needs JavaScript.</noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>

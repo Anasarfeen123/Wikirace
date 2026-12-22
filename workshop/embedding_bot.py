@@ -98,6 +98,9 @@ def play_game(start_article: str = "", stop_article: str = ""):
     while state["status"] == "playing":
         # Get every clickable Wikipedia link from the current article.
         links_res = send_cmd(proc, {"cmd": "links"})
+        if not links_res.get("ok"):
+            print("Stopping:", links_res.get("error"))
+            break
         links = links_res.get("links", [])
 
         # Do not click the same article twice. That helps avoid loops.
@@ -163,6 +166,10 @@ def play_game(start_article: str = "", stop_article: str = ""):
         path_history.append(best_link)
 
         nav_res = send_cmd(proc, {"cmd": "navigate", "article": best_link})
+        if not nav_res.get("ok"):
+            print(f"Skipping '{best_link}': {nav_res.get('error')}")
+            path_history.pop()
+            continue
         state = nav_res["state"]
 
         if nav_res.get("won"):

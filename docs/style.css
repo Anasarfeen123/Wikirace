@@ -1,0 +1,119 @@
+/* The colours are Wikipedia's link colours: blue to follow, purple once visited, red for the rival. */
+@font-face { font-family: "Libertinus"; src: url(fonts/libertinus-600.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Source Sans"; src: url(fonts/source-sans.woff2) format("woff2"); font-weight: 200 900; font-display: swap; }
+:root { --blue: #2347c5; --deep: #16318f; --visited: #7a3fa3; --red: #c8261d; --pale: #dfe6ff; --ink: #1c1e26; --line: #c9cedd; --serif: "Libertinus", "Linux Libertine", Georgia, serif; }
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; color: var(--ink); background: #fff; font: 400 1.0625rem/1.55 "Source Sans", system-ui, sans-serif; }
+h1, h2, p, ol, ul { margin: 0; padding: 0; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+.blue { color: #fff; background: var(--blue); }
+.blue a { color: #fff; }
+
+#lobby, #end { min-height: 100dvh; padding: clamp(1.25rem, 4vw, 3.5rem) clamp(1.25rem, 7vw, 7rem); display: flex; flex-direction: column; gap: 2.5rem; }
+.name { font: 600 1.6rem/1 var(--serif); }
+.sentence { margin: clamp(1.5rem, 6vh, 4rem) 0 1rem; font: 600 clamp(2.5rem, 8.2vw, 6.6rem)/1.08 var(--serif); letter-spacing: -0.02em; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 0.25em; align-items: baseline; }
+.sentence p { grid-column: 1 / -1; }
+.sentence label { color: #b9c8ff; } .sentence p { color: #b9c8ff; }
+input.link { width: 100%; min-width: 0; padding: 0; font: inherit; font-size: calc(1em * var(--fit, 1)); letter-spacing: inherit; color: #fff; background: none; border: 0; border-radius: 0; text-decoration: underline; text-decoration-thickness: 0.05em; text-underline-offset: 0.12em; }
+input.link:focus { outline: none; background: var(--deep); }
+input::-webkit-calendar-picker-indicator { display: none !important; }
+#kind { min-height: 1.55em; font-size: 1.2rem; }
+#problem:empty, #trouble:empty { display: none; }
+#problem { margin-top: 0.75rem; padding: 0.6rem 0.9rem; max-width: 40rem; color: var(--ink); background: #fff; border-left: 0.5rem solid var(--red); }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.75rem; margin: 1.5rem 0; }
+.go { min-height: 3.5rem; padding: 0 1.75rem; font-size: 1.3rem; font-weight: 700; color: var(--blue); background: #fff; border: 0; border-radius: 0.25rem; }
+.go:hover { background: var(--pale); } .go:disabled { cursor: progress; }
+.plain, #past .link { min-height: 2.75rem; padding: 0; background: none; border: 0; text-decoration: underline; text-underline-offset: 0.2em; text-align: left; }
+.plain { font-size: 1.15rem; }
+.plain:hover, #past .link:hover { text-decoration-thickness: 0.15em; }
+.check { display: flex; gap: 0.75rem; max-width: 32rem; font-size: 1.15rem; line-height: 1.35; cursor: pointer; }
+.check input { flex: none; width: 1.4rem; height: 1.4rem; margin: 0.1rem 0 0; accent-color: var(--red); }
+.check small { display: block; font-size: 1rem; color: var(--pale); }
+#lobby h2, #end h2 { font-size: 1.2rem; font-weight: 700; margin-bottom: 0.4rem; }
+#past ul { list-style: none; max-width: 40rem; }
+#past li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 1.5rem; }
+#lobby footer { margin-top: auto; color: var(--pale); }
+
+#game > header { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 0.25rem 2rem; min-height: 4rem; padding: 0.5rem 1.5rem; }
+.goal { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.goal strong { margin: 0 0.35rem; font: 600 1.6rem/1.2 var(--serif); }
+#goal-about { color: var(--pale); }
+.count { display: flex; gap: 1.25rem; font-size: 1.2rem; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+#time { min-width: 3.2rem; text-align: right; }
+.tools { display: flex; gap: 0.5rem; }
+.tools button { min-height: 2.75rem; padding: 0 0.9rem; background: var(--deep); border: 0; border-radius: 0.25rem; white-space: nowrap; }
+.tools button:disabled { opacity: 0.5; cursor: default; }
+#game { display: grid; grid-template-columns: 16rem minmax(0, 1fr); grid-template-rows: auto 1fr; }
+#game > header { grid-column: 1 / -1; }
+aside { position: sticky; top: 4rem; align-self: start; max-height: calc(100dvh - 4rem); overflow-y: auto; padding: 1.5rem 0.5rem 1.5rem 1.5rem; display: grid; gap: 1.5rem; }
+aside h2 { font-size: 1.0625rem; margin-bottom: 0.5rem; }
+
+/* A route is a line with a stop for each article. */
+.route { --c: var(--blue); list-style: none; }
+.route.bot { --c: var(--red); }
+.route li { position: relative; padding: 0 0 0.7rem 1.6rem; line-height: 1.3; overflow-wrap: anywhere; }
+.route li::before { content: ""; position: absolute; left: 0.1rem; top: 0.2rem; width: 0.9rem; height: 0.9rem; border: 3px solid var(--c); border-radius: 50%; background: #fff; z-index: 1; }
+.route li:not(:last-child)::after { content: ""; position: absolute; left: calc(0.55rem - 1.5px); top: 0.6rem; bottom: -0.4rem; width: 3px; background: var(--c); }
+.route .here, .route .arrived { font-weight: 700; }
+.route .here::before, .route .arrived::before { background: var(--c); }
+.route small { display: block; font-size: 0.9375rem; font-weight: 400; }
+#end .route { --c: #fff; } #end .route li::before { background: var(--blue); } #end .route .arrived::before { background: #fff; }
+#end .route.bot { --c: #ff9d8f; } #end .route.bot .arrived::before { background: #ff9d8f; }
+#end .route { font-size: 1.2rem; } #end .route small { color: var(--pale); }
+
+#verdict { font: 600 clamp(2.6rem, 7vw, 5.5rem)/1.05 var(--serif); letter-spacing: -0.02em; text-wrap: balance; outline: none; overflow-wrap: anywhere; }
+#detail { font-size: 1.4rem; margin-top: -1.5rem; }
+#end .actions { margin: 0; }
+.routes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 2rem 4rem; max-width: 70rem; }
+.how { margin-top: 0.5rem; max-width: 34rem; color: var(--pale); }
+
+/* Article */
+#article { min-width: 0; padding: 1.75rem clamp(1rem, 4vw, 3rem) 4rem; max-width: 62rem; outline: none; transition: opacity 0.15s 0.1s; }
+#article.loading { opacity: 0.45; }
+#article h1, #article h2 { font-family: var(--serif); font-weight: 600; line-height: 1.15; }
+#title { font-size: 2.6rem; margin-bottom: 1rem; }
+#trouble { margin-bottom: 1rem; padding: 0.6rem 0.9rem; border-left: 0.5rem solid var(--red); background: #fbeceb; }
+#body { overflow-wrap: break-word; }
+#body a { color: var(--blue); text-decoration: underline; text-decoration-color: rgb(35 71 197 / 0.4); text-underline-offset: 0.15em; }
+#body a:hover { text-decoration-color: currentColor; text-decoration-thickness: 2px; }
+#body a.visited { color: var(--visited); }
+#body p { margin: 0 0 1em; }
+#body h2 { font-size: 1.75rem; margin: 1.6em 0 0.5em; clear: none; } #body h3 { font-size: 1.2rem; margin: 1.4em 0 0.4em; } #body h4 { margin: 1.2em 0 0.3em; }
+#body ul, #body ol { margin: 0 0 1em; padding-left: 1.5rem; }
+#body dl, #body dd { margin: 0 0 0.6em; } #body dd { margin-left: 1.25rem; }
+#body img { max-width: 100%; height: auto; vertical-align: middle; }
+#body blockquote { margin: 0 0 1em 1.5rem; }
+#body .hatnote { margin-bottom: 0.8em; font-style: italic; }
+#body .hlist ul, #body .plainlist ul { list-style: none; padding: 0; margin: 0; }
+#body .hlist li { display: inline-block; margin-right: 0.7em; }
+#body figure, #body .thumb { float: right; clear: right; width: min(17rem, 45%); margin: 0.3rem 0 1rem 1.5rem; font-size: 0.9375rem; line-height: 1.35; }
+#body figure img { width: 100%; }
+#body .mw-halign-left { float: left; clear: left; margin: 0.3rem 1.5rem 1rem 0; }
+#body table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; margin: 0 0 1.25em; font-size: 0.9688rem; line-height: 1.4; }
+#body :is(td, th) { padding: 0.3rem 0.55rem; text-align: left; vertical-align: top; }
+#body .wikitable :is(td, th) { border: 1px solid var(--line); } #body .wikitable th { background: #eef1fa; }
+#body :is(.infobox, .sidebar, .taxobox) { float: right; clear: right; width: min(19rem, 48%); margin: 0 0 1.25rem 1.5rem; padding: 0.5rem; background: #f3f5fc; }
+#body :is(.infobox, .sidebar) figure { float: none; width: 100%; margin: 0; }
+#body :is(.infobox, .sidebar) :is(.infobox-image, .infobox-above, .infobox-header, .infobox-title, .sidebar-title) { text-align: center; }
+#body .gallery { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 1rem; } #body .gallerybox { width: 10rem; font-size: 0.9375rem; }
+#body .mwe-math-mathml-a11y, #body .mwe-math-mathml-inline { display: none; }
+#body .multicol, #body .div-col { columns: 15rem; }
+.credit { clear: both; margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: 0.9688rem; }
+.credit a { color: var(--blue); }
+
+@media (max-width: 52rem) {
+  .sentence { grid-template-columns: minmax(0, 1fr); font-size: clamp(2.5rem, 13vw, 5rem); }
+  #game { display: block; }
+  #game > header { flex-wrap: wrap; padding: 0.5rem 1rem; gap: 0.25rem 1rem; }
+  .goal { flex: 1 0 100%; } .goal strong { font-size: 1.35rem; }
+  .count { flex: 1; font-size: 1.1rem; }
+  aside { position: static; padding: 0; } aside section { display: none; }
+  #bot-line:not(:empty) { padding: 0.5rem 1rem; color: var(--red); background: #fbeceb; }
+  #title { font-size: 2.1rem; }
+  #body :is(.infobox, .sidebar, .taxobox, figure, .thumb, .mw-halign-left) { float: none; width: 100%; margin: 0 0 1.25rem; }
+  #body figure img { width: auto; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

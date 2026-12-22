@@ -20,13 +20,13 @@
     }
   },
   "forwardPorts": [
-    5000
+    8000
   ],
   "portsAttributes": {
-    "5000": {
+    "8000": {
       "label": "WikiRace Web UI",
       "onAutoForward": "openPreview"
     }
   },
-  "postCreateCommand": "pip install -r requirements.txt && python setup.py"
+  "postCreateCommand": "cd workshop && pip install -r requirements.txt && python setup.py"
 }

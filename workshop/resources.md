@@ -10,7 +10,7 @@
 
 | Resource | Link | What it is |
 |----------|------|------------|
-| **Wikirace.ai** | [wikirace-web.vercel.app](https://wikirace-web.vercel.app) | The live deployed game built in this workshop. Play human vs human or watch the bot. |
+| **Wikirace.ai** | [anasarfeen123.github.io/Wikirace](https://anasarfeen123.github.io/Wikirace) | The live deployed game built in this workshop. Play human vs human or watch the bot. |
 | **Wiki Race** | [wiki.halilb.dev](https://wiki.halilb.dev/) | An alternative WikiRace implementation. Good for cross-referencing or side-by-side competition. |
 
 **When to drop:** Pre-show and at the end. Let students play during the pre-show window while waiting for others to join.
@@ -183,7 +183,7 @@ Industry-grade explanations of AI concepts, architectures, and best practices. S
 
 [github.com/Anasarfeen123/Wikirace](https://github.com/Anasarfeen123/Wikirace)
 
-The full source code for everything built in this workshop. Flask app, bot logic, embedding model integration, visualizer, and Codespace configuration. Fork it and start hacking.
+The full source code for everything built in this workshop. The browser game, bot logic, embedding model integration, visualizer, and Codespace configuration. Fork it and start hacking.
 
 **Things to try after the workshop:**
 
@@ -229,7 +229,7 @@ The model card for the exact AI model used in this workshop. Shows training data
 
 | Time | What to drop | Link |
 |------|-------------|------|
-| Pre-show (T-10) | Live game | wikirace-web.vercel.app |
+| Pre-show (T-10) | Live game | anasarfeen123.github.io/Wikirace |
 | Pre-show (T-10) | Alternative game | wiki.halilb.dev |
 | Break 1 | Vector simulator | semicolony.dev/simulators/vector-embedding |
 | Break 1 | Embeddings explorer | embeddings.reiniss.com |
@@ -248,7 +248,7 @@ The model card for the exact AI model used in this workshop. Shows training data
 
 ```
 PLAY
-  wikirace-web.vercel.app
+  anasarfeen123.github.io/Wikirace
   wiki.halilb.dev
 
 VISUALIZE EMBEDDINGS

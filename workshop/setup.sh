@@ -37,7 +37,7 @@ cd "$SCRIPT_DIR"
 on_error() {
   echo ""
   echo -e "${RED}${BOLD}Setup did not finish.${RESET}"
-  echo "Please copy the error above and send email to /"codecrusader07@gmail.com/"."
+  echo "If it keeps failing, copy the error above into https://github.com/Anasarfeen123/Wikirace/issues"
   echo "Most setup problems are caused by Python missing from the computer or by no internet connection."
   exit 1
 }
@@ -114,7 +114,7 @@ echo ""
 echo -e "${GREEN}${BOLD}✔  Setup complete!${RESET}"
 echo ""
 echo "  To play WikiRace in your browser:"
-echo "    bash run_human.sh"
+echo "    https://anasarfeen123.github.io/Wikirace/"
 echo ""
 echo "  To use the bot terminal:"
 echo "    bash run_bot.sh"

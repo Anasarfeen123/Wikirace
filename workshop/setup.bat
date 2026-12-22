@@ -90,7 +90,7 @@ echo    Setup complete!
 echo ============================
 echo.
 echo  To play WikiRace (browser UI):
-echo    run_human.bat
+echo    https://anasarfeen123.github.io/Wikirace/
 echo.
 echo  To use the bot terminal:
 echo    run_bot.bat
@@ -102,6 +102,6 @@ exit /b 0
 echo.
 echo [error] Setup did not finish.
 echo         Check your internet connection, then run setup.bat again.
-echo         If it still fails, copy the error above and send email to "codecrusader07@gmail.com".
+echo         If it still fails, copy the error above into https://github.com/Anasarfeen123/Wikirace/issues
 pause
 exit /b 1

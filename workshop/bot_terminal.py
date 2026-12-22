@@ -43,10 +43,16 @@ Responses (one JSON object per line, written to stdout):
 import sys
 import json
 import argparse
-import readline  # noqa: F401 — enables arrow-key history in interactive mode
+
+import requests
+
+try:
+    import readline  # noqa: F401 — enables arrow-key history in interactive mode
+except ImportError:
+    pass  # not available on Windows
 
 from game_core import new_game, GameState
-from wiki_api  import get_random_pair, get_article_links, article_exists, normalize_title, titles_match
+from wiki_api  import get_random_pair, get_article_links, normalize_title, resolve_title, titles_match
 
 
 # ── ANSI colours ──────────────────────────────────────────────────────────────
@@ -85,10 +91,12 @@ def cmd_new_game(start: str = "", target: str = "") -> dict:
     if start and target:
         start  = normalize_title(start)
         target = normalize_title(target)
-        if not article_exists(start):
+        found_start, found_target = resolve_title(start), resolve_title(target)
+        if not found_start:
             return _err(f"Article not found: '{start}'")
-        if not article_exists(target):
+        if not found_target:
             return _err(f"Article not found: '{target}'")
+        start, target = found_start, found_target
 
     # Random game: no custom pair was provided, so ask Wikipedia for two pages.
     else:
@@ -140,6 +148,7 @@ def cmd_navigate(article: str) -> dict:
             f"Cannot navigate to '{article}'. "
             f"Choose one of the {len(links)} links on '{game.current_article}'."
         )
+    article = resolve_title(article) or article  # a link may lead to an article under another name
     try:
         won = game.navigate(article)
     except ValueError as e:
@@ -274,7 +283,18 @@ def _parse_interactive(line: str) -> dict | None:
 # ── Dispatch ──────────────────────────────────────────────────────────────────
 
 def dispatch(cmd_obj: dict) -> dict:
-    """Route one parsed command to the correct command handler."""
+    """Run one command. A Wikipedia or network problem becomes an error reply, not a crash."""
+    try:
+        return _route(cmd_obj)
+    except requests.RequestException as e:
+        status = getattr(e.response, "status_code", None)
+        if status == 429:
+            return _err("Wikipedia is asking us to slow down. Wait a minute and try again.")
+        return _err(f"Could not reach Wikipedia{f' (error {status})' if status else ''}. Try again.")
+
+
+def _route(cmd_obj: dict) -> dict:
+    """Pass one parsed command to the correct command handler."""
     cmd = cmd_obj.get("cmd", "").lower()
     if cmd == "new_game":
         return cmd_new_game(cmd_obj.get("start", ""), cmd_obj.get("target", ""))
