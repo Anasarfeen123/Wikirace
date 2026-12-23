@@ -1,10 +1,16 @@
+<div align="center">
+
 # Wikirace
 
 Get from one Wikipedia article to another by clicking links. Race the clock, a friend or a bot.
 
-**[Play it](https://anasarfeen123.github.io/Wikirace/)**
+[![Play it](https://img.shields.io/badge/Play%20it-a84b00?style=for-the-badge)](https://anasarfeen123.github.io/Wikirace/)
+
+[![Tests](https://github.com/Anasarfeen123/Wikirace/actions/workflows/test.yml/badge.svg)](https://github.com/Anasarfeen123/Wikirace/actions/workflows/test.yml) [![Licence: MIT](https://img.shields.io/badge/licence-MIT-59636e)](LICENSE)
 
 ![The race screen: a Wikipedia article, with your route and the bot's down the side](docs/preview.png)
+
+</div>
 
 - **Today's race** is the same for everyone. You can also shuffle, or type any two articles.
 - **Challenge a friend:** sharing a race copies your result with a link to the same race.
